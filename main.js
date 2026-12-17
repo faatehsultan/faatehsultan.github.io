@@ -227,6 +227,19 @@
         t += bot ? 700 : 900;
       });
     }
+    var tones = {
+      friendly: ['We do, 2–3 days. Shipping’s free on your first order.', 'Easy: 14 days, no questions asked. Want the link?', 'Here you go → Returns & exchanges'],
+      formal: ['Certainly. Delivery takes 2–3 days, and your first order ships free.', 'Returns are accepted within 14 days. May I share the policy?', 'Please find it here → Returns & exchanges'],
+      playful: ['Oh yes! 2–3 days, and the first one’s on us 🚚', 'Changed your mind? 14 days, zero drama. Link? 👀', 'Ta-da ✨ → Returns & exchanges']
+    };
+    var toneBtns = $$('[data-tone]', chat), bots = $$('.msg--bot', body);
+    toneBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        press(toneBtns, b);
+        bots.forEach(function (m, k) { m.textContent = tones[b.dataset.tone][k]; });
+        playing = false; play();
+      });
+    });
     inView(chat, function (yes) { if (yes) play(); }, { threshold: 0.45 });
     chat.addEventListener('mouseenter', function () { if (!playing) play(); });
   }
@@ -237,6 +250,17 @@
   var ads = $('[data-ads]');
   if (ads) {
     var stage = $('.demo-ads', ads), adT;
+    var copy = { developers: 'Ship faster.', founders: 'Launch today.', students: 'Learn by doing.' };
+    var auds = $$('[data-aud]', ads), head = $('[data-head]', ads);
+    auds.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var who = b.dataset.aud;
+        auds.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        clearTimeout(adT); stage.classList.remove('is-fanned');
+        $$('.ad__a', ads).forEach(function (p) { p.textContent = 'Audience: ' + who; });
+        adT = setTimeout(function () { head.textContent = copy[who]; stage.classList.add('is-fanned'); }, 800);
+      });
+    });
     ads.addEventListener('mouseenter', function () { clearTimeout(adT); stage.classList.add('is-fanned'); });
     ads.addEventListener('mouseleave', function () { stage.classList.remove('is-fanned'); });
     inView(ads, function (yes) {
@@ -244,33 +268,64 @@
       if (yes) adT = setTimeout(function () { stage.classList.add('is-fanned'); }, 600);
       else stage.classList.remove('is-fanned');
     }, { threshold: 0.5 });
-    ads.addEventListener('click', function (e) { if (!canHover && !e.target.closest('a')) stage.classList.toggle('is-fanned'); });
+    ads.addEventListener('click', function (e) { if (!canHover && !e.target.closest('a, button')) stage.classList.toggle('is-fanned'); });
   }
   /* ==========================================================
      Try-it demos
      ========================================================== */
   var press = function (list, on) { list.forEach(function (b) { b.setAttribute('aria-pressed', b === on ? 'true' : 'false'); }); };
+  var tween = function (el, from, to, fmtr) {
+    cancelAnimationFrame(el._raf);
+    var t0 = performance.now(), dur = reduce ? 1 : 700;
+    (function step(now) {
+      var p = Math.max(0, Math.min(1, (now - t0) / dur));
+      el.textContent = fmtr(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) el._raf = requestAnimationFrame(step);
+    })(t0);
+  };
+  var burst = function (from, chars) {
+    if (reduce || !from.animate) return;
+    var box = from.closest('.card__demo'), r = from.getBoundingClientRect(), o = box.getBoundingClientRect();
+    for (var i = 0; i < 12; i++) {
+      var s = document.createElement('span');
+      s.className = 'spark'; s.textContent = chars[i % chars.length]; s.setAttribute('aria-hidden', 'true');
+      s.style.left = (r.left - o.left + r.width / 2) + 'px'; s.style.top = (r.top - o.top) + 'px';
+      box.appendChild(s);
+      var x = (Math.random() - 0.5) * 220, y = -40 - Math.random() * 110;
+      s.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + x + 'deg)', opacity: 1, offset: 0.6 }, { transform: 'translate(' + x * 1.2 + 'px,' + (y + 90) + 'px)', opacity: 0 }], { duration: 900, easing: 'ease-out' }).onfinish = s.remove.bind(s);
+    }
+  };
+  // cursor spotlight on every demo panel
+  if (canHover) $$('.card__demo').forEach(function (d) {
+    d.addEventListener('pointermove', function (e) {
+      var r = d.getBoundingClientRect();
+      d.style.setProperty('--mx', (e.clientX - r.left) + 'px'); d.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
 
   var pocki = $('[data-pocki]');
   if (pocki) {
     var safeEl = $('[data-safe]', pocki), sayEl = $('[data-say]', pocki), cat = $('.pk__cat', pocki);
-    var safe, left, budget = { groceries: 6000, eating: 2500, fun: 3000 };
-    var paint = function () {
-      safeEl.textContent = 'PKR ' + safe.toLocaleString('en-US');
+    var safe = 9600, left, budget = { groceries: 6000, eating: 2500, fun: 3000 };
+    var money = function (n) { return 'PKR ' + n.toLocaleString('en-US'); };
+    var paint = function (to, msg, worried) {
+      tween(safeEl, safe, to, money); safe = to;
       $$('[data-env]', pocki).forEach(function (i) { i.style.transform = 'scaleX(' + left[i.dataset.env] / budget[i.dataset.env] + ')'; });
+      sayEl.textContent = msg; cat.classList.toggle('is-worried', !!worried);
+      cat.classList.remove('is-hop'); void cat.getBoundingClientRect(); cat.classList.add('is-hop');
     };
-    var reset = function () { safe = 9600; left = Object.assign({}, budget); paint(); };
-    reset();
+    var fill = function () { left = Object.assign({}, budget); };
+    fill();
     $$('[data-spend]', pocki).forEach(function (b) {
       b.addEventListener('click', function () {
         var v = +b.dataset.spend, k = b.dataset.to;
-        if (v > safe) { sayEl.textContent = 'That one would dip into bills. Maybe next week?'; return; }
-        safe -= v; left[k] = Math.max(0, left[k] - v); paint();
-        sayEl.textContent = left[k] ? 'Noted. Bills and goals are still covered.' : 'That envelope is empty, and that’s okay. Want to move some over?';
-        cat.classList.remove('is-hop'); void cat.getBoundingClientRect(); cat.classList.add('is-hop');
+        if (v > safe) { paint(safe, 'That one would dip into bills. Maybe next week?', true); return; }
+        left[k] = Math.max(0, left[k] - v); burst(b, ['🪙']);
+        paint(safe - v, left[k] ? 'Noted. Bills and goals are still covered.' : 'That envelope is empty, and that’s okay. Want to move some over?', !left[k]);
       });
     });
-    $('[data-reset]', pocki).addEventListener('click', function () { reset(); sayEl.textContent = 'Fresh month. You’ve got this.'; });
+    $('[data-payday]', pocki).addEventListener('click', function (e) { fill(); burst(e.target, ['🪙', '✨', '🎉']); paint(safe + 20000, 'Payday! Envelopes are full again.'); });
+    $('[data-reset]', pocki).addEventListener('click', function () { fill(); paint(9600, 'Fresh month. You’ve got this.'); });
   }
 
   var omni = $('[data-omni]');
@@ -284,20 +339,25 @@
       audio: ['Pulse Audio', [['Where is my order?', 'get_order_status', 'Share your order number and I’ll check.'], ['I want a person', 'escalate_to_human', 'Of course, handing you to the team.']]]
     };
     var demo = $('.demo-omni', omni), log = $('[data-log]', omni), asks = $('[data-asks]', omni);
-    var stores = $$('[data-store]', omni), omT = [];
+    var stores = $$('[data-store]', omni), omT = [], cartEl = $('[data-cart]', omni), items = 0;
     var el = function (tag, cls, text) { var e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
     var add = function (cls, text) { log.appendChild(el('p', cls, text)); while (log.children.length > 4) log.removeChild(log.firstChild); };
     var openShop = function (key) {
       omT.forEach(clearTimeout); omT = [];
       demo.dataset.theme = key; $('[data-name]', omni).textContent = shops[key][0];
+      items = 0; cartEl.textContent = '🛍 0';
       log.textContent = ''; asks.textContent = '';
       add('msg msg--bot', 'Hi! How can I help today?');
       shops[key][1].forEach(function (q) {
         var b = el('button', 'chipbtn', q[0]); b.type = 'button';
         b.addEventListener('click', function () {
           add('msg msg--me', q[0]);
-          omT.push(setTimeout(function () { add('om__tool mono', '⚙ ' + q[1] + '()'); }, 350));
-          omT.push(setTimeout(function () { add('msg msg--bot', q[2]); }, 1000));
+          var dots;
+          omT.push(setTimeout(function () { add('om__tool mono', '⚙ ' + q[1] + '()'); add('om__dots', '•••'); dots = log.lastChild; }, 350));
+          omT.push(setTimeout(function () {
+            dots.remove(); add('msg msg--bot', q[2]);
+            if (q[1] === 'add_to_cart') { cartEl.textContent = '🛍 ' + (++items); burst(cartEl, ['🛍', '✨']); }
+          }, 1300));
         });
         asks.appendChild(b);
       });
@@ -312,14 +372,25 @@
     var looks = $$('button[data-look]', cv), kinds = $$('[data-kind]', cv), kind = 'Image';
     looks.forEach(function (b) { b.addEventListener('click', function () { press(looks, b); art.dataset.look = b.dataset.look; }); });
     kinds.forEach(function (b) { b.addEventListener('click', function () { press(kinds, b); kind = b.dataset.kind; art.classList.remove('is-video'); }); });
+    var join = $('[data-join]', cv), packet = $('[data-packet]', cv), turn = 0;
+    join.addEventListener('click', function () {
+      var on = join.getAttribute('aria-pressed') !== 'true';
+      join.setAttribute('aria-pressed', on); join.textContent = on ? '✓ Your machine' : '+ Share yours';
+      status.textContent = on ? 'Your machine joined the pool' : 'Your machine left the pool';
+      if (on) burst(join, ['✦', '💜']);
+    });
     gen.addEventListener('click', function () {
-      gen.disabled = true; art.classList.remove('is-video'); art.classList.add('is-busy');
-      status.textContent = 'Queued…';
-      setTimeout(function () { status.textContent = 'Running on the Mac…'; }, 700);
+      var hosts = $$('[data-host]', cv);
+      if (join.getAttribute('aria-pressed') === 'true') hosts.push(join);
+      var host = hosts[turn++ % hosts.length], name = host === join ? 'your machine' : host.textContent;
+      gen.disabled = true; join.disabled = true; art.classList.remove('is-video'); art.classList.add('is-busy');
+      status.textContent = 'Queued…'; packet.classList.add('is-go');
+      setTimeout(function () { host.classList.add('is-working'); status.textContent = 'Running on ' + name + '…'; }, 700);
       setTimeout(function () {
+        host.classList.remove('is-working'); packet.classList.remove('is-go');
         art.classList.remove('is-busy'); art.classList.toggle('is-video', kind === 'Video');
-        status.textContent = kind + ' ready ✓'; gen.disabled = false;
-      }, 2400);
+        status.textContent = kind + ' ready ✓ from ' + name; gen.disabled = false; join.disabled = false;
+      }, 2800);
     });
   }
 
@@ -331,12 +402,19 @@
       ['Led engineering efforts across the company', 'Architected a full vehicle claims platform from zero: system design, cloud infra, stack']
     ];
     var anDemo = $('.demo-ana', ana), line = $('[data-line]', ana), state = $('[data-state]', ana), score = $('[data-score]', ana), rb = $('[data-rebuild]', ana), at = 0;
+    var said = $('[data-said]', ana), typer;
     var render = function (after) {
+      var text = after ? rows[at][1] : '“' + rows[at][0] + '”', n = 0;
       anDemo.classList.toggle('is-after', after);
       state.textContent = after ? 'After' : 'Before';
-      line.textContent = after ? rows[at][1] : '“' + rows[at][0] + '”';
-      line.classList.remove('is-new'); void line.offsetWidth; line.classList.add('is-new');
-      score.textContent = after ? 94 : 31;
+      said.textContent = state.textContent + ': ' + text;
+      clearInterval(typer);
+      if (after && !reduce) {
+        line.textContent = '';
+        typer = setInterval(function () { n += 2; line.textContent = text.slice(0, n); if (n >= text.length) clearInterval(typer); }, 18);
+      } else line.textContent = text;
+      tween(score, +score.textContent, after ? 94 : 31, String);
+      if (after) burst(rb, ['✦', '✨']);
       rb.textContent = after ? '↺ Show before' : '✦ Rebuild it';
     };
     rb.addEventListener('click', function () { render(!anDemo.classList.contains('is-after')); });

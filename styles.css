@@ -347,6 +347,45 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .demo-ana.is-after .an__card span{color:#B999FF}
 .demo-ana .cv__go{margin-left:0}
 
+.card__demo::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.1),transparent 70%)}
+.card__demo:hover::after{opacity:1}
+.spark{position:absolute;z-index:5;pointer-events:none;font-size:16px;color:#fff}
+.chipbtn--gold{background:#F2B84B;border-color:#F2B84B;color:#141414;font-weight:600}
+.chipbtn--gold:hover{background:#FFCB66}
+.pk__wide,.pk__cat.is-worried .pk__happy{display:none}
+.pk__cat.is-worried .pk__wide{display:block}
+.om__name{display:flex;justify-content:space-between;align-items:center}
+.om__cart{font-style:normal;font-size:12px;background:rgba(0,0,0,.25);padding:3px 9px;border-radius:999px}
+.om__dots{align-self:flex-start;color:var(--muted);letter-spacing:2px;animation:pulse-o .8s infinite alternate}
+@keyframes pulse-o{from{opacity:.25}}
+.cv__net{display:flex;align-items:center;gap:8px;font-size:11px}
+.cv__node{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#17151D;color:#fff;font-size:11px;white-space:nowrap;transition:box-shadow .3s,border-color .3s}
+.cv__node.is-you{background:#fff;color:var(--ink)}
+.cv__hosts{display:flex;flex-wrap:wrap;gap:6px}
+.cv__join{border-style:dashed;cursor:pointer}
+.cv__join[aria-pressed="true"]{border-style:solid;border-color:#7FD3A2;color:#7FD3A2}
+.cv__node.is-working{border-color:#D6478B;box-shadow:0 0 0 3px rgba(214,71,139,.35),0 0 18px #D6478B}
+.cv__wire{position:relative;flex:1;min-width:24px;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 4px,transparent 4px 8px)}
+.cv__wire i{position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:#D6478B;opacity:0}
+.cv__wire i.is-go{animation:packet .7s ease-in-out infinite;opacity:1}
+@keyframes packet{from{left:0}to{left:calc(100% - 7px)}}
+.an__wins{display:flex;gap:6px;justify-content:center;font-size:11px}
+.an__wins li{padding:4px 9px;border-radius:999px;border:1px solid #2E2546;color:#8D84A8;transition:background .4s,color .4s}
+.demo-ana.is-after .an__wins li{background:#3A2670;color:#E6DBFF}
+.demo-ana.is-after .an__wins li::before{content:"✓ "}
+.demo-ana.is-after .an__wins li:nth-child(2){transition-delay:.25s}
+.demo-ana.is-after .an__wins li:nth-child(3){transition-delay:.5s}
+.demo-chat{flex-direction:column;gap:14px}
+.demo-chat .try__row{justify-content:center;color:#fff}
+.demo-chat .msg.is-shown{flex:none}
+.ads__pick{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;z-index:4}
+.ads__pick button{min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:#fff;color:var(--blue-ink);font-size:13px;cursor:pointer}
+.ads__pick button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.files{display:flex;gap:8px;flex:1;font-size:11px}
+.files span{padding:10px;border-radius:9px;background:#1C1C1C;border:1px dashed #444;animation:drop 3.2s var(--spring) infinite}
+.files span:nth-child(2){animation-delay:.15s}.files span:nth-child(3){animation-delay:.3s}
+@keyframes drop{0%{transform:translateY(-14px);opacity:0}15%,100%{transform:none;opacity:1}}
+
 /* ---------- stack ---------- */
 .stack{display:flex;flex-wrap:wrap;gap:64px;border-top:1px solid var(--line);max-width:none;padding-left:max(var(--pad),calc((100% - 1200px)/2 + var(--pad)));padding-right:max(var(--pad),calc((100% - 1200px)/2 + var(--pad)))}
 .stack__l{flex:1 1 380px}
