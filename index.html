@@ -66,7 +66,7 @@
         "name": "Faateh Sultan — Senior Full-Stack & AI Engineer",
         "isPartOf": { "@id": "https://faatehsultan.com/#website" },
         "mainEntity": { "@id": "https://faatehsultan.com/#person" },
-        "dateModified": "2026-11-25"
+        "dateModified": "2026-12-17"
       },
       {
         "@type": "Person",
@@ -98,8 +98,40 @@
       },
       {
         "@type": "WebApplication",
+        "name": "Pocki",
+        "url": "https://pocki.faatehsultan.com/",
+        "description": "Offline-first personal and household finance app on a double-entry ledger.",
+        "applicationCategory": "FinanceApplication",
+        "author": { "@id": "https://faatehsultan.com/#person" }
+      },
+      {
+        "@type": "WebApplication",
+        "name": "OmniSales",
+        "url": "https://omni.faatehsultan.com/",
+        "description": "Multi-tenant storefronts with an AI sales assistant.",
+        "applicationCategory": "BusinessApplication",
+        "author": { "@id": "https://faatehsultan.com/#person" }
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Canvas",
+        "url": "https://canvas.faatehsultan.com/",
+        "description": "Image and video generation studio running on local inference.",
+        "applicationCategory": "MultimediaApplication",
+        "author": { "@id": "https://faatehsultan.com/#person" }
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Anatomus",
+        "url": "https://anatomus.faatehsultan.com/",
+        "description": "AI-powered career profile transformation.",
+        "applicationCategory": "BusinessApplication",
+        "author": { "@id": "https://faatehsultan.com/#person" }
+      },
+      {
+        "@type": "WebApplication",
         "name": "Eaze AI",
-        "url": "https://geteazeai.web.app/",
+        "url": "https://eazeai.faatehsultan.com/",
         "description": "AI customer engagement SaaS: a context-aware conversational engine that keeps brand tone across multi-turn conversations.",
         "applicationCategory": "BusinessApplication",
         "author": { "@id": "https://faatehsultan.com/#person" }
@@ -314,6 +346,118 @@
             </div>
           </article>
 
+          <!-- POCKI -->
+          <article class="card rv" id="pocki" data-pocki>
+            <div class="card__info">
+              <div class="card__meta"><span class="tag tag--blue mono">Early access</span><span class="mono muted sm">Oct 2026 · free to try</span></div>
+              <div><h3 class="card__h">Pocki</h3><p class="card__sub">Calm money, with a cat who has your back.</p></div>
+              <p class="body">An offline-first personal and household finance app on a real double-entry ledger: envelope budgets, goals, bills, net worth and an honest safe-to-spend number. Mochi, the companion cat, is supportive and never shaming. AI is optional, bring your own key.</p>
+              <ul class="chips mono" aria-label="Tech"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>PWA</li><li>Offline sync</li></ul>
+              <div class="card__actions">
+                <a class="btn btn--dark btn--sm" href="https://pocki.faatehsultan.com" target="_blank" rel="noopener">Try Pocki <span class="ar" aria-hidden="true">↗</span></a>
+                <a class="u link" href="https://pocki.faatehsultan.com" target="_blank" rel="noopener">pocki.faatehsultan.com ↗</a>
+              </div>
+            </div>
+            <div class="card__demo try demo-pocki">
+              <p class="try__label mono">Try it · sample data</p>
+              <div class="pk__top">
+                <svg class="pk__cat" viewBox="0 0 64 56" aria-hidden="true"><path d="M10 26 12 4l14 10h12L52 4l2 22c3 16-8 27-22 27S7 42 10 26Z" fill="#F6EBDD"/><g class="pk__eyes" fill="none" stroke="#2A2433" stroke-width="2.5" stroke-linecap="round"><path d="M19 30q4-5 8 0M37 30q4-5 8 0"/></g><path d="M28 39q4 4 8 0" fill="none" stroke="#2A2433" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="38" r="4" fill="#F0AFC0"/><circle cx="47" cy="38" r="4" fill="#F0AFC0"/></svg>
+                <p class="pk__say" data-say aria-live="polite">Hi, I’m Mochi. Log a spend and watch.</p>
+              </div>
+              <div class="pk__safe"><span class="mono">Safe to spend</span><b data-safe>PKR 9,600</b></div>
+              <ul class="pk__env">
+                <li>Groceries<span><i data-env="groceries"></i></span></li>
+                <li>Eating out<span><i data-env="eating"></i></span></li>
+                <li>Fun<span><i data-env="fun"></i></span></li>
+              </ul>
+              <div class="try__row">
+                <button type="button" class="chipbtn" data-spend="250" data-to="eating">Chai 250</button>
+                <button type="button" class="chipbtn" data-spend="1800" data-to="groceries">Groceries 1,800</button>
+                <button type="button" class="chipbtn" data-spend="1200" data-to="fun">Cinema 1,200</button>
+                <button type="button" class="chipbtn chipbtn--ghost" data-reset>Reset</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- OMNISALES -->
+          <article class="card rv" id="omnisales" data-omni>
+            <div class="card__info">
+              <div class="card__meta"><span class="tag tag--green mono"><span class="live-dot live-dot--sm"></span>Live demo</span><span class="mono muted sm">Aug 2026</span></div>
+              <div><h3 class="card__h">OmniSales</h3><p class="card__sub">One AI sales assistant, any storefront.</p></div>
+              <p class="body">A multi-tenant commerce platform where each store gets its own brand, theme, catalog and AI sales assistant from a seed pack. The assistant searches products, checks stock, fills the cart, places orders, captures leads and hands off to a human, with an owner dashboard and an Instagram channel.</p>
+              <ul class="chips mono" aria-label="Tech"><li>Next.js</li><li>AI SDK</li><li>Claude / OpenAI</li><li>Supabase</li><li>Drizzle</li><li>Instagram API</li></ul>
+              <div class="card__actions">
+                <a class="btn btn--dark btn--sm" href="https://omni.faatehsultan.com" target="_blank" rel="noopener">Visit OmniSales <span class="ar" aria-hidden="true">↗</span></a>
+                <a class="u link" href="https://omni.faatehsultan.com" target="_blank" rel="noopener">omni.faatehsultan.com ↗</a>
+              </div>
+            </div>
+            <div class="card__demo try demo-omni" data-theme="perfume">
+              <p class="try__label mono">Try it · pick a store, ask something</p>
+              <div class="try__row" role="group" aria-label="Store">
+                <button type="button" class="chipbtn" data-store="perfume" aria-pressed="true">Perfume</button>
+                <button type="button" class="chipbtn" data-store="coffee" aria-pressed="false">Coffee</button>
+                <button type="button" class="chipbtn" data-store="apparel" aria-pressed="false">Apparel</button>
+                <button type="button" class="chipbtn" data-store="skincare" aria-pressed="false">Skincare</button>
+                <button type="button" class="chipbtn" data-store="audio" aria-pressed="false">Audio</button>
+              </div>
+              <div class="om__win">
+                <p class="om__name" data-name>Aurelia Parfums</p>
+                <div class="om__log" data-log aria-live="polite"></div>
+              </div>
+              <div class="try__row" data-asks></div>
+            </div>
+          </article>
+
+          <!-- CANVAS -->
+          <article class="card rv" id="canvas" data-canvas>
+            <div class="card__info">
+              <div class="card__meta"><span class="tag tag--green mono"><span class="live-dot live-dot--sm"></span>Live</span><span class="mono muted sm">Nov 2026 · runs on my own Mac</span></div>
+              <div><h3 class="card__h">Canvas</h3><p class="card__sub">What will you make?</p></div>
+              <p class="body">A multi-user image and video studio where inference runs on a Mac at home. Jobs go into a persistent cloud queue, a worker picks them up one at a time and runs FLUX or LTX locally, and results land in a private library you can choose to share.</p>
+              <ul class="chips mono" aria-label="Tech"><li>React</li><li>Supabase</li><li>Python worker</li><li>FLUX</li><li>LTX video</li><li>Local inference</li></ul>
+              <div class="card__actions">
+                <a class="btn btn--dark btn--sm" href="https://canvas.faatehsultan.com" target="_blank" rel="noopener">Open Canvas <span class="ar" aria-hidden="true">↗</span></a>
+                <a class="u link" href="https://canvas.faatehsultan.com" target="_blank" rel="noopener">canvas.faatehsultan.com ↗</a>
+              </div>
+            </div>
+            <div class="card__demo try demo-canvas">
+              <p class="try__label mono">Try it · simulated queue</p>
+              <div class="cv__art" data-art data-look="lighthouse"><i></i><i></i><i></i><span class="cv__status mono" data-status aria-live="polite">Pick a prompt, then generate</span></div>
+              <div class="try__row" role="group" aria-label="Prompt">
+                <button type="button" class="chipbtn" data-look="lighthouse" aria-pressed="true">Lighthouse at dusk</button>
+                <button type="button" class="chipbtn" data-look="neon" aria-pressed="false">Neon city rain</button>
+                <button type="button" class="chipbtn" data-look="dunes" aria-pressed="false">Desert dunes</button>
+              </div>
+              <div class="try__row">
+                <div class="cv__kind" role="group" aria-label="Output"><button type="button" data-kind="Image" aria-pressed="true">Image</button><button type="button" data-kind="Video" aria-pressed="false">Video</button></div>
+                <button type="button" class="cv__go" data-gen>✦ Generate</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ANATOMUS -->
+          <article class="card rv" id="anatomus" data-ana>
+            <div class="card__info">
+              <div class="card__meta"><span class="tag tag--blue mono">Waitlist open</span><span class="mono muted sm">Jul 2026</span></div>
+              <div><h3 class="card__h">Anatomus</h3><p class="card__sub">Your career profile, rebuilt from the inside.</p></div>
+              <p class="body">AI-powered career transformation: it digs the real achievements and metrics out of your experience, then rebuilds your resume, LinkedIn, GitHub README and visual identity, framed for the market you are targeting.</p>
+              <ul class="chips mono" aria-label="Tech"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Framer Motion</li><li>Gen-AI</li></ul>
+              <div class="card__actions">
+                <a class="btn btn--dark btn--sm" href="https://anatomus.faatehsultan.com" target="_blank" rel="noopener">See Anatomus <span class="ar" aria-hidden="true">↗</span></a>
+                <a class="u link" href="https://anatomus.faatehsultan.com" target="_blank" rel="noopener">anatomus.faatehsultan.com ↗</a>
+              </div>
+            </div>
+            <div class="card__demo try demo-ana">
+              <p class="try__label mono">Try it · rebuild a profile line</p>
+              <div class="an__score"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="an__p" data-ring cx="22" cy="22" r="18"/></svg><b data-score>31</b></div>
+              <div class="an__card" aria-live="polite"><span class="mono" data-state>Before</span><p data-line>“Improved platform performance significantly”</p></div>
+              <div class="try__row">
+                <button type="button" class="cv__go" data-rebuild>✦ Rebuild it</button>
+                <button type="button" class="chipbtn" data-next>Next line →</button>
+              </div>
+            </div>
+          </article>
+
           <!-- EAZE -->
           <article class="card rv" id="eaze" data-chat>
             <div class="card__info">
@@ -322,8 +466,8 @@
               <p class="body">A context‑aware conversational engine on OpenAI APIs, with custom prompt engineering that keeps brand tone across multi‑turn conversations. Freemium MERN architecture with self‑serve onboarding for non‑technical owners.</p>
               <ul class="chips mono" aria-label="Tech"><li>MERN</li><li>OpenAI API</li><li>Firebase</li><li>Prompt engineering</li><li>SaaS</li></ul>
               <div class="card__actions">
-                <a class="btn btn--dark btn--sm" href="https://geteazeai.web.app/" target="_blank" rel="noopener">Try Eaze AI <span class="ar" aria-hidden="true">↗</span></a>
-                <a class="u link" href="https://geteazeai.web.app/" target="_blank" rel="noopener">geteazeai.web.app ↗</a>
+                <a class="btn btn--dark btn--sm" href="https://eazeai.faatehsultan.com/" target="_blank" rel="noopener">Try Eaze AI <span class="ar" aria-hidden="true">↗</span></a>
+                <a class="u link" href="https://eazeai.faatehsultan.com/" target="_blank" rel="noopener">eazeai.faatehsultan.com ↗</a>
               </div>
             </div>
             <div class="card__demo demo-chat" aria-hidden="true">

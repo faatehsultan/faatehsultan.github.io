@@ -246,4 +246,100 @@
     }, { threshold: 0.5 });
     ads.addEventListener('click', function (e) { if (!canHover && !e.target.closest('a')) stage.classList.toggle('is-fanned'); });
   }
+  /* ==========================================================
+     Try-it demos
+     ========================================================== */
+  var press = function (list, on) { list.forEach(function (b) { b.setAttribute('aria-pressed', b === on ? 'true' : 'false'); }); };
+
+  var pocki = $('[data-pocki]');
+  if (pocki) {
+    var safeEl = $('[data-safe]', pocki), sayEl = $('[data-say]', pocki), cat = $('.pk__cat', pocki);
+    var safe, left, budget = { groceries: 6000, eating: 2500, fun: 3000 };
+    var paint = function () {
+      safeEl.textContent = 'PKR ' + safe.toLocaleString('en-US');
+      $$('[data-env]', pocki).forEach(function (i) { i.style.transform = 'scaleX(' + left[i.dataset.env] / budget[i.dataset.env] + ')'; });
+    };
+    var reset = function () { safe = 9600; left = Object.assign({}, budget); paint(); };
+    reset();
+    $$('[data-spend]', pocki).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = +b.dataset.spend, k = b.dataset.to;
+        if (v > safe) { sayEl.textContent = 'That one would dip into bills. Maybe next week?'; return; }
+        safe -= v; left[k] = Math.max(0, left[k] - v); paint();
+        sayEl.textContent = left[k] ? 'Noted. Bills and goals are still covered.' : 'That envelope is empty, and that’s okay. Want to move some over?';
+        cat.classList.remove('is-hop'); void cat.getBoundingClientRect(); cat.classList.add('is-hop');
+      });
+    });
+    $('[data-reset]', pocki).addEventListener('click', function () { reset(); sayEl.textContent = 'Fresh month. You’ve got this.'; });
+  }
+
+  var omni = $('[data-omni]');
+  if (omni) {
+    // [question, tool the assistant calls, reply]
+    var shops = {
+      perfume: ['Aurelia Parfums', [['Something fresh?', 'search_products', 'Try Sport Fresh, PKR 2,200.'], ['Add it to my cart', 'add_to_cart', 'Done. Delivery is free over Rs 3,000.']]],
+      coffee: ['Kaffa Roasters', [['Beans for a French press?', 'search_products', 'A medium-dark roast will suit you.'], ['Is it in stock?', 'check_stock', 'Yes, ready to ship.']]],
+      apparel: ['Kanvas', [['Have this tee in M?', 'check_stock', 'Yes, M is available.'], ['What goes with it?', 'find_related_products', 'Here are a few pieces that pair well.']]],
+      skincare: ['Lumé Skincare', [['My skin is sensitive', 'search_products', 'Start with a gentle, fragrance-free routine.'], ['Do people like it?', 'get_reviews', 'Pulling up the reviews for you.']]],
+      audio: ['Pulse Audio', [['Where is my order?', 'get_order_status', 'Share your order number and I’ll check.'], ['I want a person', 'escalate_to_human', 'Of course, handing you to the team.']]]
+    };
+    var demo = $('.demo-omni', omni), log = $('[data-log]', omni), asks = $('[data-asks]', omni);
+    var stores = $$('[data-store]', omni), omT = [];
+    var el = function (tag, cls, text) { var e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+    var add = function (cls, text) { log.appendChild(el('p', cls, text)); while (log.children.length > 4) log.removeChild(log.firstChild); };
+    var openShop = function (key) {
+      omT.forEach(clearTimeout); omT = [];
+      demo.dataset.theme = key; $('[data-name]', omni).textContent = shops[key][0];
+      log.textContent = ''; asks.textContent = '';
+      add('msg msg--bot', 'Hi! How can I help today?');
+      shops[key][1].forEach(function (q) {
+        var b = el('button', 'chipbtn', q[0]); b.type = 'button';
+        b.addEventListener('click', function () {
+          add('msg msg--me', q[0]);
+          omT.push(setTimeout(function () { add('om__tool mono', '⚙ ' + q[1] + '()'); }, 350));
+          omT.push(setTimeout(function () { add('msg msg--bot', q[2]); }, 1000));
+        });
+        asks.appendChild(b);
+      });
+    };
+    stores.forEach(function (b) { b.addEventListener('click', function () { press(stores, b); openShop(b.dataset.store); }); });
+    openShop('perfume');
+  }
+
+  var cv = $('[data-canvas]');
+  if (cv) {
+    var art = $('[data-art]', cv), status = $('[data-status]', cv), gen = $('[data-gen]', cv);
+    var looks = $$('button[data-look]', cv), kinds = $$('[data-kind]', cv), kind = 'Image';
+    looks.forEach(function (b) { b.addEventListener('click', function () { press(looks, b); art.dataset.look = b.dataset.look; }); });
+    kinds.forEach(function (b) { b.addEventListener('click', function () { press(kinds, b); kind = b.dataset.kind; art.classList.remove('is-video'); }); });
+    gen.addEventListener('click', function () {
+      gen.disabled = true; art.classList.remove('is-video'); art.classList.add('is-busy');
+      status.textContent = 'Queued…';
+      setTimeout(function () { status.textContent = 'Running on the Mac…'; }, 700);
+      setTimeout(function () {
+        art.classList.remove('is-busy'); art.classList.toggle('is-video', kind === 'Video');
+        status.textContent = kind + ' ready ✓'; gen.disabled = false;
+      }, 2400);
+    });
+  }
+
+  var ana = $('[data-ana]');
+  if (ana) {
+    var rows = [
+      ['Improved platform performance significantly', 'Optimised MongoDB pipelines: 70% faster queries, 40–50% less DB load'],
+      ['Responsible for customer support systems', 'Replaced a 40+ person support operation with AI voice agents at 95% case resolution'],
+      ['Led engineering efforts across the company', 'Architected a full vehicle claims platform from zero: system design, cloud infra, stack']
+    ];
+    var anDemo = $('.demo-ana', ana), line = $('[data-line]', ana), state = $('[data-state]', ana), score = $('[data-score]', ana), rb = $('[data-rebuild]', ana), at = 0;
+    var render = function (after) {
+      anDemo.classList.toggle('is-after', after);
+      state.textContent = after ? 'After' : 'Before';
+      line.textContent = after ? rows[at][1] : '“' + rows[at][0] + '”';
+      line.classList.remove('is-new'); void line.offsetWidth; line.classList.add('is-new');
+      score.textContent = after ? 94 : 31;
+      rb.textContent = after ? '↺ Show before' : '✦ Rebuild it';
+    };
+    rb.addEventListener('click', function () { render(!anDemo.classList.contains('is-after')); });
+    $('[data-next]', ana).addEventListener('click', function () { at = (at + 1) % rows.length; render(false); });
+  }
 })();
